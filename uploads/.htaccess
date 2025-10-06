@@ -1,0 +1,63 @@
+# Dynah Music Upload Security Configuration
+
+# Deny access to sensitive files
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|conf)$">
+    Require all denied
+</FilesMatch>
+
+# Allow only specific file types in uploads directory
+<FilesMatch "\.(php|phtml|php3|php4|php5|pl|py|jsp|asp|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+
+# Set max upload size
+php_value upload_max_filesize 50M
+php_value post_max_size 60M
+php_value max_execution_time 300
+php_value memory_limit 256M
+
+# Enable file uploads
+php_value file_uploads On
+
+# Limit max number of files
+php_value max_file_uploads 20
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# MIME type restrictions for uploads
+<Files "*.mp3">
+    ForceType audio/mpeg
+</Files>
+<Files "*.wav">
+    ForceType audio/wav
+</Files>
+<Files "*.flac">
+    ForceType audio/flac
+</Files>
+<Files "*.m4a">
+    ForceType audio/mp4
+</Files>
+<Files "*.aac">
+    ForceType audio/aac
+</Files>
+
+<Files "*.jpg">
+    ForceType image/jpeg
+</Files>
+<Files "*.jpeg">
+    ForceType image/jpeg
+</Files>
+<Files "*.png">
+    ForceType image/png
+</Files>
+<Files "*.gif">
+    ForceType image/gif
+</Files>
+<Files "*.webp">
+    ForceType image/webp
+</Files>
