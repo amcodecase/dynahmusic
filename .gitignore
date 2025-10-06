@@ -1,0 +1,215 @@
+# =============================================
+# DYNAH MUSIC - GITIGNORE CONFIGURATION
+# =============================================
+
+# =============================================
+# UPLOADED CONTENT (EXCLUDE FROM REPOSITORY)
+# =============================================
+
+# Music files - these are user uploads and can be large
+uploads/songs/*.mp3
+uploads/songs/*.wav
+uploads/songs/*.flac
+uploads/songs/*.m4a
+uploads/songs/*.aac
+uploads/songs/*.ogg
+
+# Preview files - generated from main songs
+uploads/previews/*.mp3
+uploads/previews/*.wav
+uploads/previews/*.m4a
+
+# Cover images and thumbnails - user uploaded content
+uploads/covers/*
+uploads/thumbnails/*.jpg
+uploads/thumbnails/*.jpeg
+uploads/thumbnails/*.png
+uploads/thumbnails/*.gif
+uploads/thumbnails/*.webp
+uploads/thumbnails/*.bmp
+
+# Video uploads
+uploads/videos/*
+
+# Sponsor logos and images
+uploads/sponsors/*
+
+# Artist profile images
+uploads/artists/*
+
+# But keep the directory structure and README files
+!uploads/*/
+!uploads/*/.htaccess
+!uploads/*/README.md
+
+# =============================================
+# KEEP ESSENTIAL ASSETS (INCLUDE IN REPOSITORY)
+# =============================================
+
+# Keep static assets that are part of the site design
+!assets/
+!assets/css/
+!assets/js/
+!assets/images/
+!assets/fonts/
+
+# Keep essential default images
+!assets/images/default-*.jpg
+!assets/images/default-*.png
+!assets/images/logo.*
+!assets/images/favicon.*
+
+# But exclude large background videos and user content in assets
+assets/images/background.mp4
+assets/images/uploads/
+
+# =============================================
+# DEVELOPMENT & ENVIRONMENT FILES
+# =============================================
+
+# Environment configuration files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+config.local.php
+database.local.php
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.cache
+
+# =============================================
+# PHP SPECIFIC
+# =============================================
+
+# Composer dependencies (if using Composer)
+vendor/
+composer.lock
+
+# PHP error logs
+error_log
+php_errors.log
+
+# Session files
+sessions/
+tmp/
+
+# Cache directories
+cache/
+storage/cache/
+
+# =============================================
+# DATABASE & BACKUPS
+# =============================================
+
+# Database backups and dumps
+*.sql.gz
+*.sql.bak
+backup/
+backups/
+db_backup/
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# =============================================
+# SYSTEM & SECURITY
+# =============================================
+
+# System files
+.htpasswd
+.htaccess.bak
+
+# Security keys and certificates
+*.key
+*.pem
+*.crt
+*.p12
+
+# Configuration backups
+config/*.bak
+config/*.backup
+
+# =============================================
+# BUILD & DEPLOYMENT
+# =============================================
+
+# Build artifacts
+build/
+dist/
+public/build/
+
+# Deployment scripts (if sensitive)
+deploy.sh
+deploy.php
+
+# Package files
+*.zip
+*.tar.gz
+*.rar
+
+# =============================================
+# LOGS & MONITORING
+# =============================================
+
+# Application logs
+logs/
+*.log
+access.log
+error.log
+
+# Monitoring and analytics
+analytics/
+stats/
+
+# =============================================
+# TESTING
+# =============================================
+
+# Test files and coverage
+tests/coverage/
+phpunit.xml.local
+.phpunit.result.cache
+
+# =============================================
+# DOCUMENTATION DRAFTS
+# =============================================
+
+# Draft documentation
+docs/drafts/
+*.draft.md
+
+# =============================================
+# NOTES
+# =============================================
+# This .gitignore is configured for Dynah Music, a Zambian music platform
+# 
+# INCLUDED in repository:
+# - All PHP source code
+# - CSS, JS, and essential static assets
+# - Database schema and setup files
+# - Default images and icons
+# - Configuration templates
+# 
+# EXCLUDED from repository:
+# - User uploaded music files (MP3, etc.)
+# - User uploaded images (covers, profiles)
+# - Large media files
+# - Environment-specific configs
+# - Logs and temporary files
+# - IDE and system files
